@@ -9,5 +9,8 @@ data/*.zip
 data/*.xlsx
 data/zenodo_ldv/
 data/AeroLabPUT/
-pack/*.docx
-outputs/*.json.bak
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
