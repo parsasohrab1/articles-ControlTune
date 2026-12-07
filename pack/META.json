@@ -1,13 +1,16 @@
 {
   "id": "controltune",
   "reject": "ADVEI-D-26-14089",
-  "status": "trl5_pack_ready",
-  "fully_registered": false,
   "host": "Control Engineering Practice / Journal of Process Control",
+  "status": "trl5_pack_ready_user_self_register",
+  "fully_registered": false,
   "author": "Mohammad Parsa Sohrabi",
   "affiliation": "Petro Pala Toos, Tehran, Iran",
   "email": "oil.ms.sohrabi@gmail.com",
+  "dataset": {
+    "name": "DaISy process_industry (steamgen, cstr, evaporator)",
+    "url": "https://ftp.esat.kuleuven.be/pub/SISTA/data/process_industry/"
+  },
   "trl": 5,
-  "pack": "C:\\Users\\asus\\Documents\\articles\\controltune-upload",
-  "repo_pack": "C:\\Users\\asus\\Documents\\companies\\petro pala toos\\AI\\products\\clones\\_reject-mature-5\\articles-ControlTune\\pack"
+  "pack": "C:\\Users\\asus\\Documents\\articles\\controltune-upload"
 }
