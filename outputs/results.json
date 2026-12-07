@@ -1,0 +1,648 @@
+{
+  "processes": {
+    "steamgen": {
+      "n": 9600,
+      "fits": [
+        81.27422129103405,
+        46.19940119920337,
+        75.61720117171375,
+        87.81995820235984
+      ],
+      "y_names": [
+        "drum_pressure",
+        "excess_oxygen",
+        "water_level",
+        "steam_flow"
+      ],
+      "u_names": [
+        "fuel",
+        "air",
+        "level_ref",
+        "load_dist"
+      ],
+      "stable": true
+    },
+    "cstr": {
+      "n": 7500,
+      "fits": [
+        83.92711116076939,
+        91.84740865611946
+      ],
+      "y_names": [
+        "concentration",
+        "temperature"
+      ],
+      "u_names": [
+        "coolant_flow"
+      ],
+      "stable": false
+    },
+    "evaporator": {
+      "n": 6305,
+      "fits": [
+        43.09381202681958,
+        28.782033435039235,
+        36.12251007901579
+      ],
+      "y_names": [
+        "dry_matter",
+        "product_flux",
+        "outlet_temp"
+      ],
+      "u_names": [
+        "feed_flow",
+        "vapour_flow",
+        "cooling_water"
+      ],
+      "stable": true
+    }
+  },
+  "loops": [
+    {
+      "id": "steamgen:fuel->drum_pressure",
+      "process": "steamgen",
+      "input": "fuel",
+      "output": "drum_pressure",
+      "fit": 81.27422129103405,
+      "gain": 3.085931916835949,
+      "same_gains": true,
+      "nominal": {
+        "cost": 0.018465551686652912,
+        "kp": 10.247399312071371,
+        "ki": 0.3240512191938812,
+        "unstable_share": 0.0,
+        "p90_cost": 0.019516821365686682,
+        "median_cost": 0.014080628926916146
+      },
+      "robust": {
+        "cost": 0.01908829687688613,
+        "kp": 10.247399312071371,
+        "ki": 0.3240512191938812,
+        "unstable_share": 0.0,
+        "p90_cost": 0.019516821365686682,
+        "median_cost": 0.014080628926916146
+      },
+      "detuned": {
+        "kp": 5.123699656035686,
+        "ki": 0.1620256095969406,
+        "unstable_share": 0.0,
+        "p90_cost": 0.023143660172092757,
+        "median_cost": 0.01956089160048969
+      }
+    },
+    {
+      "id": "steamgen:air->drum_pressure",
+      "process": "steamgen",
+      "input": "air",
+      "output": "drum_pressure",
+      "fit": 81.27422129103405,
+      "gain": 0.1240718539049991,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.7252652937533015,
+        "kp": 254.87470047716963,
+        "ki": 80.59845714610604,
+        "unstable_share": 0.7857142857142857,
+        "p90_cost": 1000.0,
+        "median_cost": 1000.0
+      },
+      "robust": {
+        "cost": 1.1663647516930382,
+        "kp": 0.08059845714610604,
+        "ki": 0.008059845714610605,
+        "unstable_share": 0.0,
+        "p90_cost": 1.2764076434878318,
+        "median_cost": 0.9486405898714695
+      },
+      "detuned": {
+        "kp": 127.43735023858481,
+        "ki": 40.29922857305302,
+        "unstable_share": 0.7142857142857143,
+        "p90_cost": 1000.0,
+        "median_cost": 1000.0
+      }
+    },
+    {
+      "id": "steamgen:level_ref->drum_pressure",
+      "process": "steamgen",
+      "input": "level_ref",
+      "output": "drum_pressure",
+      "fit": 81.27422129103405,
+      "gain": -0.3241732976976506,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.0017611979851637,
+        "kp": 0.030847698039974853,
+        "ki": 0.003084769803997485,
+        "unstable_share": 0.0,
+        "p90_cost": 1.2542643407153589,
+        "median_cost": 1.0874533339697892
+      },
+      "robust": {
+        "cost": 1.0863952935841692,
+        "kp": 0.030847698039974853,
+        "ki": 0.003084769803997485,
+        "unstable_share": 0.0,
+        "p90_cost": 1.2542643407153589,
+        "median_cost": 1.0874533339697892
+      },
+      "detuned": {
+        "kp": 0.015423849019987427,
+        "ki": 0.0015423849019987426,
+        "unstable_share": 0.0,
+        "p90_cost": 1.2136988745160888,
+        "median_cost": 1.0587316838323266
+      }
+    },
+    {
+      "id": "steamgen:load_dist->drum_pressure",
+      "process": "steamgen",
+      "input": "load_dist",
+      "output": "drum_pressure",
+      "fit": 81.27422129103405,
+      "gain": -0.5847668051662535,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.3349883910324727,
+        "kp": 0.017100833890796738,
+        "ki": 0.001710083389079674,
+        "unstable_share": 0.0,
+        "p90_cost": 1.526447096005154,
+        "median_cost": 1.2928083636431422
+      },
+      "robust": {
+        "cost": 1.3847838094041305,
+        "kp": 0.017100833890796738,
+        "ki": 0.001710083389079674,
+        "unstable_share": 0.0,
+        "p90_cost": 1.526447096005154,
+        "median_cost": 1.2928083636431422
+      },
+      "detuned": {
+        "kp": 0.008550416945398369,
+        "ki": 0.000855041694539837,
+        "unstable_share": 0.0,
+        "p90_cost": 1.3507059045223686,
+        "median_cost": 1.1459049331122366
+      }
+    },
+    {
+      "id": "steamgen:fuel->excess_oxygen",
+      "process": "steamgen",
+      "input": "fuel",
+      "output": "excess_oxygen",
+      "fit": 46.19940119920337,
+      "gain": -2.1591952029820045,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.0754919597827886,
+        "kp": 0.004631355231888843,
+        "ki": 0.00046313552318888435,
+        "unstable_share": 0.0,
+        "p90_cost": 1.1238375504195735,
+        "median_cost": 0.9860686631300781
+      },
+      "robust": {
+        "cost": 1.4620668984965552,
+        "kp": 0.004631355231888843,
+        "ki": 0.00046313552318888435,
+        "unstable_share": 0.0,
+        "p90_cost": 1.1238375504195735,
+        "median_cost": 0.9860686631300781
+      },
+      "detuned": {
+        "kp": 0.0023156776159444217,
+        "ki": 0.00023156776159444217,
+        "unstable_share": 0.0,
+        "p90_cost": 1.086848926903133,
+        "median_cost": 0.9567322348551233
+      }
+    },
+    {
+      "id": "steamgen:air->excess_oxygen",
+      "process": "steamgen",
+      "input": "air",
+      "output": "excess_oxygen",
+      "fit": 46.19940119920337,
+      "gain": 0.5937428580355547,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.025288416126303826,
+        "kp": 1.6842307852065441,
+        "ki": 0.16842307852065444,
+        "unstable_share": 0.0,
+        "p90_cost": 0.024895722322663953,
+        "median_cost": 0.021614546570135243
+      },
+      "robust": {
+        "cost": 0.031108908898302548,
+        "kp": 1.6842307852065441,
+        "ki": 0.5326005386626503,
+        "unstable_share": 0.0,
+        "p90_cost": 0.017559294874645377,
+        "median_cost": 0.015535887029477176
+      },
+      "detuned": {
+        "kp": 0.8421153926032721,
+        "ki": 0.08421153926032722,
+        "unstable_share": 0.0,
+        "p90_cost": 0.04954825626701663,
+        "median_cost": 0.042963130315312924
+      }
+    },
+    {
+      "id": "steamgen:level_ref->excess_oxygen",
+      "process": "steamgen",
+      "input": "level_ref",
+      "output": "excess_oxygen",
+      "fit": 46.19940119920337,
+      "gain": -0.09744025556235746,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.2367116228536543,
+        "kp": 0.10262698863305467,
+        "ki": 0.010262698863305466,
+        "unstable_share": 0.0,
+        "p90_cost": 1.1108864847710482,
+        "median_cost": 0.9316352233943485
+      },
+      "robust": {
+        "cost": 1.6507378228008052,
+        "kp": 0.10262698863305467,
+        "ki": 0.010262698863305466,
+        "unstable_share": 0.0,
+        "p90_cost": 1.1108864847710482,
+        "median_cost": 0.9316352233943485
+      },
+      "detuned": {
+        "kp": 0.05131349431652733,
+        "ki": 0.005131349431652733,
+        "unstable_share": 0.0,
+        "p90_cost": 1.0057358664091935,
+        "median_cost": 0.9593641601594041
+      }
+    },
+    {
+      "id": "steamgen:load_dist->excess_oxygen",
+      "process": "steamgen",
+      "input": "load_dist",
+      "output": "excess_oxygen",
+      "fit": 46.19940119920337,
+      "gain": -0.16998583372524695,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.5939747731550848,
+        "kp": 1.8603183517513942,
+        "ki": 0.18603183517513938,
+        "unstable_share": 0.0,
+        "p90_cost": 0.4539185977579807,
+        "median_cost": 0.10118550342448955
+      },
+      "robust": {
+        "cost": 1.3596581495146058,
+        "kp": 0.058828431645446946,
+        "ki": 0.005882843164544694,
+        "unstable_share": 0.0,
+        "p90_cost": 0.9018332207407899,
+        "median_cost": 0.7517380991584348
+      },
+      "detuned": {
+        "kp": 0.9301591758756971,
+        "ki": 0.09301591758756969,
+        "unstable_share": 0.0,
+        "p90_cost": 0.5589253323665988,
+        "median_cost": 0.1968193684645504
+      }
+    },
+    {
+      "id": "steamgen:level_ref->water_level",
+      "process": "steamgen",
+      "input": "level_ref",
+      "output": "water_level",
+      "fit": 75.61720117171375,
+      "gain": 0.8340031083066741,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.015652139993470957,
+        "kp": 3.7916857007750715,
+        "ki": 0.37916857007750715,
+        "unstable_share": 0.0,
+        "p90_cost": 0.020277020791715998,
+        "median_cost": 0.017662273192192445
+      },
+      "robust": {
+        "cost": 0.017308487568728548,
+        "kp": 11.990362985940894,
+        "ki": 0.37916857007750715,
+        "unstable_share": 0.0,
+        "p90_cost": 0.029993314041990078,
+        "median_cost": 0.012626966482760016
+      },
+      "detuned": {
+        "kp": 1.8958428503875357,
+        "ki": 0.18958428503875357,
+        "unstable_share": 0.0,
+        "p90_cost": 0.026547014830485344,
+        "median_cost": 0.02437596763024891
+      }
+    },
+    {
+      "id": "steamgen:load_dist->water_level",
+      "process": "steamgen",
+      "input": "load_dist",
+      "output": "water_level",
+      "fit": 75.61720117171375,
+      "gain": 0.3767119465216454,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.631273723666013,
+        "kp": 0.8394418306526095,
+        "ki": 0.2654548148083595,
+        "unstable_share": 0.0,
+        "p90_cost": 2.8825884283267995,
+        "median_cost": 0.43150825146840216
+      },
+      "robust": {
+        "cost": 1.0850538236853737,
+        "kp": 0.08394418306526094,
+        "ki": 0.002654548148083595,
+        "unstable_share": 0.0,
+        "p90_cost": 1.0653964924720265,
+        "median_cost": 0.9419688584014487
+      },
+      "detuned": {
+        "kp": 0.41972091532630473,
+        "ki": 0.13272740740417974,
+        "unstable_share": 0.0,
+        "p90_cost": 2.211725882611014,
+        "median_cost": 0.5858036608330476
+      }
+    },
+    {
+      "id": "steamgen:fuel->steam_flow",
+      "process": "steamgen",
+      "input": "fuel",
+      "output": "steam_flow",
+      "fit": 87.81995820235984,
+      "gain": 0.8176816834342313,
+      "same_gains": true,
+      "nominal": {
+        "cost": 0.015652469781902077,
+        "kp": 3.8673700588313733,
+        "ki": 0.3867370058831373,
+        "unstable_share": 0.0,
+        "p90_cost": 0.015410190270614953,
+        "median_cost": 0.01318031649895676
+      },
+      "robust": {
+        "cost": 0.0161415669970211,
+        "kp": 3.8673700588313733,
+        "ki": 0.3867370058831373,
+        "unstable_share": 0.0,
+        "p90_cost": 0.015410190270614953,
+        "median_cost": 0.01318031649895676
+      },
+      "detuned": {
+        "kp": 1.9336850294156867,
+        "ki": 0.19336850294156865,
+        "unstable_share": 0.0,
+        "p90_cost": 0.017883403223441823,
+        "median_cost": 0.016452266385122767
+      }
+    },
+    {
+      "id": "steamgen:load_dist->steam_flow",
+      "process": "steamgen",
+      "input": "load_dist",
+      "output": "steam_flow",
+      "fit": 87.81995820235984,
+      "gain": 0.5094824482378318,
+      "same_gains": true,
+      "nominal": {
+        "cost": 0.02495358000146198,
+        "kp": 6.206843181950391,
+        "ki": 0.6206843181950391,
+        "unstable_share": 0.0,
+        "p90_cost": 0.026866627711515732,
+        "median_cost": 0.017814658794422567
+      },
+      "robust": {
+        "cost": 0.02601553498861282,
+        "kp": 6.206843181950391,
+        "ki": 0.6206843181950391,
+        "unstable_share": 0.0,
+        "p90_cost": 0.026866627711515732,
+        "median_cost": 0.017814658794422567
+      },
+      "detuned": {
+        "kp": 3.1034215909751954,
+        "ki": 0.31034215909751955,
+        "unstable_share": 0.0,
+        "p90_cost": 0.04130882548798478,
+        "median_cost": 0.02990269966610358
+      }
+    },
+    {
+      "id": "evaporator:feed_flow->dry_matter",
+      "process": "evaporator",
+      "input": "feed_flow",
+      "output": "dry_matter",
+      "fit": 43.09381202681958,
+      "gain": -0.2859059570400431,
+      "same_gains": true,
+      "nominal": {
+        "cost": 3.937845671230459,
+        "kp": 0.03497653600340839,
+        "ki": 0.003497653600340839,
+        "unstable_share": 0.0,
+        "p90_cost": 3.5102952013260027,
+        "median_cost": 2.948651149484638
+      },
+      "robust": {
+        "cost": 4.078859040922155,
+        "kp": 0.03497653600340839,
+        "ki": 0.003497653600340839,
+        "unstable_share": 0.0,
+        "p90_cost": 3.5102952013260027,
+        "median_cost": 2.948651149484638
+      },
+      "detuned": {
+        "kp": 0.017488268001704194,
+        "ki": 0.0017488268001704195,
+        "unstable_share": 0.0,
+        "p90_cost": 2.086678977768125,
+        "median_cost": 1.9083366220080995
+      }
+    },
+    {
+      "id": "evaporator:vapour_flow->dry_matter",
+      "process": "evaporator",
+      "input": "vapour_flow",
+      "output": "dry_matter",
+      "fit": 43.09381202681958,
+      "gain": 0.3663612581711807,
+      "same_gains": true,
+      "nominal": {
+        "cost": 0.02794691834558893,
+        "kp": 8.631583142699053,
+        "ki": 0.2729546254404319,
+        "unstable_share": 0.0,
+        "p90_cost": 0.06356155417961494,
+        "median_cost": 0.029319269542298177
+      },
+      "robust": {
+        "cost": 0.03999037655948441,
+        "kp": 8.631583142699053,
+        "ki": 0.2729546254404319,
+        "unstable_share": 0.0,
+        "p90_cost": 0.06356155417961494,
+        "median_cost": 0.029319269542298177
+      },
+      "detuned": {
+        "kp": 4.315791571349527,
+        "ki": 0.13647731272021596,
+        "unstable_share": 0.0,
+        "p90_cost": 0.06159269356737114,
+        "median_cost": 0.035509279111625124
+      }
+    },
+    {
+      "id": "evaporator:cooling_water->dry_matter",
+      "process": "evaporator",
+      "input": "cooling_water",
+      "output": "dry_matter",
+      "fit": 43.09381202681958,
+      "gain": 1.7230456177526163,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.01641646105302697,
+        "kp": 1.8352837717047599,
+        "ki": 0.05803676871331526,
+        "unstable_share": 0.0,
+        "p90_cost": 0.021716781070066006,
+        "median_cost": 0.01975080948015256
+      },
+      "robust": {
+        "cost": 0.019162263816627476,
+        "kp": 1.8352837717047599,
+        "ki": 0.5803676871331526,
+        "unstable_share": 0.0,
+        "p90_cost": 0.022153506062347082,
+        "median_cost": 0.020094272603171332
+      },
+      "detuned": {
+        "kp": 0.9176418858523799,
+        "ki": 0.02901838435665763,
+        "unstable_share": 0.0,
+        "p90_cost": 0.040028461119758885,
+        "median_cost": 0.03484661615002763
+      }
+    },
+    {
+      "id": "evaporator:feed_flow->outlet_temp",
+      "process": "evaporator",
+      "input": "feed_flow",
+      "output": "outlet_temp",
+      "fit": 36.12251007901579,
+      "gain": 0.34769178792124256,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.082135717910144,
+        "kp": 0.028761104942361053,
+        "ki": 0.0028761104942361055,
+        "unstable_share": 0.0,
+        "p90_cost": 1.515771429213479,
+        "median_cost": 1.4511161502073187
+      },
+      "robust": {
+        "cost": 1.2547859515236264,
+        "kp": 0.028761104942361053,
+        "ki": 0.0028761104942361055,
+        "unstable_share": 0.0,
+        "p90_cost": 1.515771429213479,
+        "median_cost": 1.4511161502073187
+      },
+      "detuned": {
+        "kp": 0.014380552471180526,
+        "ki": 0.0014380552471180527,
+        "unstable_share": 0.0,
+        "p90_cost": 1.5143566387073923,
+        "median_cost": 1.4737932090377384
+      }
+    },
+    {
+      "id": "evaporator:vapour_flow->outlet_temp",
+      "process": "evaporator",
+      "input": "vapour_flow",
+      "output": "outlet_temp",
+      "fit": 36.12251007901579,
+      "gain": -0.15429990242169686,
+      "same_gains": false,
+      "nominal": {
+        "cost": 0.2015004397786743,
+        "kp": 2.049435942950873,
+        "ki": 0.06480885498339661,
+        "unstable_share": 0.0,
+        "p90_cost": 1.484033113429671,
+        "median_cost": 0.528119797025299
+      },
+      "robust": {
+        "cost": 0.9566236364292524,
+        "kp": 2.049435942950873,
+        "ki": 0.006480885498339662,
+        "unstable_share": 0.0,
+        "p90_cost": 1.5199166602022403,
+        "median_cost": 1.1399076691005967
+      },
+      "detuned": {
+        "kp": 1.0247179714754364,
+        "ki": 0.03240442749169831,
+        "unstable_share": 0.0,
+        "p90_cost": 1.5262873642818453,
+        "median_cost": 0.8627976183634335
+      }
+    },
+    {
+      "id": "evaporator:cooling_water->outlet_temp",
+      "process": "evaporator",
+      "input": "cooling_water",
+      "output": "outlet_temp",
+      "fit": 36.12251007901579,
+      "gain": -7.750134256400369,
+      "same_gains": true,
+      "nominal": {
+        "cost": 1.1537843245339356,
+        "kp": 0.0012903002282498013,
+        "ki": 0.00012903002282498014,
+        "unstable_share": 0.0,
+        "p90_cost": 1.7479188439634632,
+        "median_cost": 1.6757433028903503
+      },
+      "robust": {
+        "cost": 1.3869650873650559,
+        "kp": 0.0012903002282498013,
+        "ki": 0.00012903002282498014,
+        "unstable_share": 0.0,
+        "p90_cost": 1.7479188439634632,
+        "median_cost": 1.6757433028903503
+      },
+      "detuned": {
+        "kp": 0.0006451501141249007,
+        "ki": 6.451501141249007e-05,
+        "unstable_share": 0.0,
+        "p90_cost": 1.6490248520834059,
+        "median_cost": 1.5725712148330073
+      }
+    }
+  ],
+  "summary": {
+    "n_loops": 18,
+    "same_gains": 11,
+    "robust_cost_better_5": 2,
+    "robust_cost_worse_5": 2,
+    "nominal_any_unstable": 1,
+    "robust_any_unstable": 0,
+    "detuned_any_unstable": 1,
+    "detuned_cost_worse_5": 7
+  }
+}

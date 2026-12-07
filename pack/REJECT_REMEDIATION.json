@@ -1,0 +1,15 @@
+{
+  "remediation": "Remap AEI novelty reject to CEP/JPC; public DaISy uncertainty-aware PI audit + TRL5 package",
+  "host": "Control Engineering Practice / Journal of Process Control",
+  "reject": "ADVEI-D-26-14089",
+  "figs": [
+    "f1.png",
+    "f2.png",
+    "f3.png",
+    "f4.png",
+    "f5.png",
+    "f6.png",
+    "f7.png"
+  ],
+  "ms": "ControlTune-REALDATA-manuscript.docx"
+}
